@@ -7,7 +7,8 @@
 > - `INKMOTION_STRATEGY.md` — pitch, market, investors (old AI-video product)
 > - `INKMOTION_STATUS.md` — current state and next steps
 > - `INKMOTION_WEBSITE.md` — this file (website only)
-> - `azmuth-site/README.md` — go-live and maintenance steps for author-page.inkmotion.art
+> - `azmuth-site/README.md` — go-live and maintenance steps for azmuth.inkmotion.art
+> - `HOW_TO_PUBLISH_A_STORY.md` — step-by-step: Google Doc to the website (uses `azmuth-tools/make-book/make_book.py` and `encrypt-epub-book.html`)
 
 ---
 
@@ -38,7 +39,7 @@ What this retires:
 | inkmotion.art | `dazmuth/inkmotion-art` | Minimal landing page and email signup |
 | inkmotion.art/founder | `dazmuth/inkmotion-art` | Portfolio page for job applications (unlisted, not linked) |
 | inkmotion.art/image1, /image2 | `dazmuth/inkmotion-art` | Single-image display pages |
-| author-page.inkmotion.art | separate repo (e.g. `azmuth-site`) | John Azmuth bio, photo and the *Hole Attic* reader |
+| azmuth.inkmotion.art | separate repo (e.g. `azmuth-site`) | John Azmuth bio, photo and the *Hole Attic* reader |
 
 ---
 
@@ -65,10 +66,13 @@ What this retires:
 | A | @ | 185.199.110.153 | 1 Hour |
 | A | @ | 185.199.111.153 | 1 Hour |
 | CNAME | www | dazmuth.github.io | 30 min |
+| CNAME | azmuth | dazmuth.github.io | 1 Hour |
 | CNAME | author-page | dazmuth.github.io | 1 Hour |
 | TXT | _github-pages-challenge-dazmuth | 557d98eb4c9d5fea5cc1c2f99df25f | 1 Hour |
 
 **HTTPS:** Provided by GitHub Pages (Let's Encrypt, auto). Tick "Enforce HTTPS" once the DNS check passes. Do this for each repo, including the Azmuth one.
+
+**Moving a subdomain:** GitHub Pages serves a repo from one custom domain only. After changing it, wait for the DNS check, then tick Enforce HTTPS again. The unlock needs HTTPS.
 
 **Common issue:** A GoDaddy parking A record ("website under construction") conflicts with the GitHub A records and blocks the HTTPS certificate. Only the 4 GitHub A records should point to @.
 
@@ -90,7 +94,7 @@ inkmotion-art/ (repo root)
 ├── image1/  (index.html, image.png)
 └── image2/  (index.html, image.png)
 
-azmuth-site/ (separate repo, author-page.inkmotion.art)
+azmuth-site/ (separate repo, azmuth.inkmotion.art)
 ├── index.html              ← bio, photo, reader, request form, unlock form
 ├── avatar-blackbar-square.webp   ← photo beside the bio (542 KB)
 ├── avatar-blackbar-square.png    ← same photo, 3 MB, fallback only
@@ -100,7 +104,8 @@ azmuth-site/ (separate repo, author-page.inkmotion.art)
     └── hole-attic.enc             ← full novel (epub), encrypted
 
 Kept on AJ's computer, NOT in any repo:
-├── encrypt-book.html       ← local tool that locks the epub
+├── encrypt-epub-book.html  ← local tool that locks the epub (old PDF version kept as encrypt-pdf-book.html)
+├── make_book.py            ← builds the clean epub + chapter-1.html from a Google Docs epub export
 └── Hole-Attic-John-Azmuth.epub   ← unlocked original
 ```
 
@@ -119,7 +124,7 @@ Kept on AJ's computer, NOT in any repo:
 | `source` value | Where it comes from |
 |----------------|---------------------|
 | `inkmotion-landing` | Signup on inkmotion.art |
-| `azmuth-code-request` | "Request a code" on author-page.inkmotion.art (also sends `book=Hole Attic`) |
+| `azmuth-code-request` | "Request a code" on azmuth.inkmotion.art (also sends `book=Hole Attic`) |
 
 ---
 
@@ -138,7 +143,7 @@ On success the form is replaced by "Thanks. You're on the list."
 
 ---
 
-## author-page.inkmotion.art
+## azmuth.inkmotion.art
 
 ### Purpose
 John Azmuth's writing page: a short bio, then a text reader. Visitors read Chapter 1 of the novel *Hole Attic* for free, as normal text on the page (no download). They can request a code that unlocks all 33 chapters in the reader and enables an e-book (epub) download.
@@ -149,7 +154,7 @@ John Azmuth's writing page: a short bio, then a text reader. Visitors read Chapt
 3. **Request a code:** email form (Formspree, `source=azmuth-code-request`)
 4. **Unlock:** reader opens the full novel with a chapter menu and Previous/Next, and a download link appears (file name `Hole-Attic-John-Azmuth.epub`)
 
-**Magic link:** `https://author-page.inkmotion.art/?code=XXXX-XXXX-XXXX-XXXX` unlocks with one click. The code is then removed from the address bar and remembered in the reader's browser.
+**Magic link:** `https://azmuth.inkmotion.art/?code=XXXX-XXXX-XXXX-XXXX` unlocks with one click. The code is then removed from the address bar and remembered in the reader's browser.
 
 ### How the lock works
 A static site can't truly hide files, and the repo is public. So the full novel is **encrypted before upload**: AES-256-GCM, key derived from the code with PBKDF2-SHA256 (600,000 iterations). Anyone can download `hole-attic.enc`, but it is unreadable without the code. The reader's browser decrypts it locally. Nothing is sent to a server.
@@ -192,10 +197,10 @@ AJ left these as placeholders on purpose to review the layout first.
 - [ ] Replace `index.html` with `inkmotion-home/index.html`
 - [ ] Commit and push; confirm the live page
 
-**author-page.inkmotion.art (new)**
+**azmuth.inkmotion.art (new)**
 - [ ] Create a new **public** repo; upload `index.html`, `README.md`, `books/`
-- [x] GoDaddy DNS: add CNAME `author-page` → `dazmuth.github.io`
-- [ ] Repo Settings → Pages: deploy from `main` / root; custom domain `author-page.inkmotion.art`
+- [x] GoDaddy DNS: add CNAME `azmuth` → `dazmuth.github.io` (the old `author-page` record is left over from the first address; delete it when nothing links to it)
+- [ ] Repo Settings → Pages: deploy from `main` / root; custom domain `azmuth.inkmotion.art`
 - [ ] Wait for the DNS check (up to an hour), then tick **Enforce HTTPS**
 - [ ] Lock the epub, upload `books/hole-attic.enc` and `books/chapter-1.html`, delete old PDFs (see the azmuth-site README)
 - [ ] Submit both forms once and confirm they reach the Formspree dashboard
@@ -211,7 +216,8 @@ Separate page for job applications. Not linked from the main site. See `founder/
 ## Build History & Claude Context
 
 - **Aug 2026:** Original investor/engineer landing page, /founder portfolio, /image1 and /image2, Formspree wiring. Built in the "AI Businesses" project, chat "inkmotion.art website".
-- **Nov 2026:** Pivot to authorship. Homepage rebuilt as a minimal landing page. author-page.inkmotion.art and the encrypted reader created, with a local lock tool. Site went live Nov 10 after HTTPS was enabled (the unlock needs HTTPS).
+- **Nov 29, 2026:** Author site moved from author-page.inkmotion.art to azmuth.inkmotion.art (new CNAME, GitHub Pages custom domain changed, Enforce HTTPS re-ticked). The old address no longer works, and readers' saved codes are per address, so they re-enter their code. Old `?code=` links must be re-sent.
+- **Nov 2026:** Pivot to authorship. Homepage rebuilt as a minimal landing page. azmuth.inkmotion.art and the encrypted reader created, with a local lock tool. Site went live Nov 10 after HTTPS was enabled (the unlock needs HTTPS).
 - **Nov 12, 2026:** PDF reader replaced by an epub-based text reader (phones were unusable with the PDF). Chapter 1 embedded as text; full book still gated by emailed code; epub download added; lock tool now accepts epub only.
 - **Nov 10, 2026:** Real bio and photo added; "Get a code" button fixed; homepage headline fitted to all screen widths and changed to "Inkmotion.Art".
 
