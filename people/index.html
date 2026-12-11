@@ -109,7 +109,8 @@
      with PREFIX 'People_12112026_' and EXT 'jpg' the files are People_12112026_1.jpg,
      People_12112026_2.jpg ... up to the COUNT. */
   var TITLE  = 'PMI Study Hall: People';
-  var NOTES  = 'Practice test: People domain. Each image is one question from my PMI Study Hall test, with my answer and the explanation.\n\nAdd a note here about what you want my Instructor to look at.';
+  var NOTES  = 'Practice test: People domain. I got 43 out of 60 correct, so that's good. 
+    \n\nThese screenshots reflect the ones I got wrong, some for reasons I do not understand.';
   var PREFIX = 'People_12112026_';
   var EXT    = 'jpg';
   var COUNT  = 16;
@@ -141,7 +142,7 @@
     }
     document.getElementById('count').textContent = COUNT + (COUNT === 1 ? ' question' : ' questions');
 
-    for (var n = 1; n <= COUNT; n++) {
+    for (var n = COUNT; n >= 1; n--) {
       var file = PREFIX + n + '.' + EXT;
       var link = document.createElement('a');
       link.href = file;
