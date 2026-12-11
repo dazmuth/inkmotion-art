@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>PMI Study Hall: Process</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --ink-mid: #3a3a3a;
+    --paper: #f5f2ee;
+    --accent: #d94f2b;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .wrap { max-width: 1100px; margin: 0 auto; }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-align: center;
+    text-wrap: balance;
+    margin-bottom: 1.5rem;
+  }
+
+  /* The notes box: what you write in NOTES (below) appears here, above the images. */
+  .notes {
+    background: #fff;
+    border: 1.5px solid var(--ink);
+    border-left: 6px solid var(--accent);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 2rem;
+    color: var(--ink-mid);
+  }
+  .notes[hidden] { display: none; }
+  .notes p + p { margin-top: .8em; }
+  .notes .label {
+    display: block;
+    margin-bottom: .35rem;
+    font-weight: 500;
+    font-size: .8rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .count { text-align: center; color: var(--ink-mid); margin: -.5rem 0 1.5rem; font-size: .95rem; }
+
+  /* One question per image. A small gap and a hairline frame keep each one distinct. */
+  .shots { display: flex; flex-direction: column; gap: 1.25rem; }
+  .shots a { display: block; line-height: 0; }
+  .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #cfc9c0;
+    background: #fff;
+  }
+  .shots .missing {
+    padding: 1.25rem 1rem;
+    text-align: center;
+    background: #fff;
+    border: 1px dashed #b9b2a8;
+  }
+
+  .empty { text-align: center; color: var(--ink-mid); padding: 3rem 1rem; }
+
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h1 id="heading">PMI Study Hall: Process</h1>
+  <section class="notes" id="notes" hidden aria-label="Notes about these images"><span class="label">Notes</span><div id="notes-text"></div></section>
+  <p class="count" id="count"></p>
+  <main class="shots" id="shots"></main>
+  <noscript><p class="empty">Please turn on JavaScript to see the images.</p></noscript>
+</div>
+
+<script>
+  /* ============ THE ONLY PART YOU EDIT ============
+     TITLE   the heading and the browser-tab name
+     NOTES   the text box at the top. Write what the images below show.
+             Leave a blank line between paragraphs. Leave it empty ('') to hide the box.
+     PREFIX  the start of every image file name, up to the number
+     EXT     the file ending: jpg (or png, webp)
+     COUNT   how many images there are (0 shows "Nothing posted yet")
+     Upload the images into this same folder. Names must match exactly, capitals too:
+     with PREFIX 'People_12112026_' and EXT 'jpg' the files are People_12112026_1.jpg,
+     People_12112026_2.jpg ... up to the COUNT. */
+  var TITLE  = 'PMI Study Hall: Process';
+  var NOTES  = '';
+  var PREFIX = 'Process_';
+  var EXT    = 'jpg';
+  var COUNT  = 0;
+  /* ================================================= */
+
+  (function () {
+    document.title = TITLE;
+    document.getElementById('heading').textContent = TITLE;
+
+    var notes = document.getElementById('notes');
+    var text = String(NOTES || '').trim();
+    if (text) {
+      var box = document.getElementById('notes-text');
+      text.split(/\n\s*\n/).forEach(function (para) {
+        var p = document.createElement('p');
+        p.textContent = para.trim();   // plain text only, so nothing you type can break the page
+        box.appendChild(p);
+      });
+      notes.hidden = false;
+    }
+
+    var shots = document.getElementById('shots');
+    if (!COUNT) {
+      var e = document.createElement('p');
+      e.className = 'empty';
+      e.textContent = 'Nothing posted yet.';
+      shots.appendChild(e);
+      return;
+    }
+    document.getElementById('count').textContent = COUNT + (COUNT === 1 ? ' question' : ' questions');
+
+    for (var n = 1; n <= COUNT; n++) {
+      var file = PREFIX + n + '.' + EXT;
+      var link = document.createElement('a');
+      link.href = file;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.title = 'Open image ' + n + ' full size';
+      var img = new Image();
+      img.alt = TITLE + ', image ' + n + ' of ' + COUNT;
+      img.width = 1460; img.height = 844;   // placeholder shape while loading; the real size replaces it
+      img.loading = n <= 2 ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      img.dataset.n = n;
+      img.addEventListener('error', function () {
+        var note = document.createElement('p');
+        note.className = 'missing';
+        note.textContent = 'Image ' + this.dataset.n + ' didn’t load. Check the file name, or refresh the page.';
+        this.parentNode.replaceWith(note);
+      });
+      img.src = file;
+      link.appendChild(img);
+      shots.appendChild(link);
+    }
+  })();
+</script>
+
+</body>
+</html>
