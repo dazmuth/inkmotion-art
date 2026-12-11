@@ -101,7 +101,8 @@
   /* ============ THE ONLY PART YOU EDIT ============
      TITLE   the heading and the browser-tab name
      NOTES   the text box at the top. Write what the images below show.
-             Leave a blank line between paragraphs. Leave it empty ('') to hide the box.
+             Keep the text between the two backtick marks ` `. Apostrophes and line breaks are fine there.
+             Leave a blank line between paragraphs. Leave it empty (``) to hide the box.
      PREFIX  the start of every image file name, up to the number
      EXT     the file ending: jpg (or png, webp)
      COUNT   how many images there are (0 shows "Nothing posted yet")
@@ -109,7 +110,9 @@
      with PREFIX 'People_12112026_' and EXT 'jpg' the files are People_12112026_1.jpg,
      People_12112026_2.jpg ... up to the COUNT. */
   var TITLE  = 'PMI Study Hall: People';
-  var NOTES  = 'Practice test: People domain. I got 43 out of 60 correct, so that's good.\n\nThese screenshots reflect the ones I got wrong, some for reasons I do not understand.';
+  var NOTES  = `Practice test: People domain. I got 43 out of 60 correct, so that's good.
+
+These screenshots reflect the ones I got wrong, some for reasons I do not understand.`;
   var PREFIX = 'People_12112026_';
   var EXT    = 'jpg';
   var COUNT  = 16;
@@ -141,7 +144,11 @@
     }
     document.getElementById('count').textContent = COUNT + (COUNT === 1 ? ' question' : ' questions');
 
+    /* IMAGE ORDER. Use exactly one of the two lines below.
+       Active now: the LAST image number is shown at the top and _1 at the bottom.
+       To show _1 at the top instead, put // in front of the line below and remove the // from the line after it. */
     for (var n = COUNT; n >= 1; n--) {
+    // for (var n = 1; n <= COUNT; n++) {   // <-- ACTIVATE THIS LINE (and comment out the one above) to show _1 first
       var file = PREFIX + n + '.' + EXT;
       var link = document.createElement('a');
       link.href = file;
