@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>PMI Study Hall: Test 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --ink-mid: #3a3a3a;
+    --paper: #f5f2ee;
+    --accent: #d94f2b;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .wrap { max-width: 1100px; margin: 0 auto; }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-align: center;
+    text-wrap: balance;
+    margin-bottom: 1.5rem;
+  }
+
+  /* The notes box: what you write in NOTES (below) appears here, above the images. */
+  .notes {
+    background: #fff;
+    border: 1.5px solid var(--ink);
+    border-left: 6px solid var(--accent);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 2rem;
+    color: var(--ink-mid);
+  }
+  .notes[hidden] { display: none; }
+  .notes p + p { margin-top: .8em; }
+  .notes .label {
+    display: block;
+    margin-bottom: .35rem;
+    font-weight: 500;
+    font-size: .8rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .count { text-align: center; color: var(--ink-mid); margin: -.5rem 0 1.5rem; font-size: .95rem; }
+
+  /* One question per image. A small gap and a hairline frame keep each one distinct. */
+  .shots { display: flex; flex-direction: column; gap: 1.25rem; }
+  .shots a { display: block; line-height: 0; }
+  .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #cfc9c0;
+    background: #fff;
+  }
+  .shots .missing {
+    padding: 1.25rem 1rem;
+    text-align: center;
+    background: #fff;
+    border: 1px dashed #b9b2a8;
+  }
+
+  .empty { text-align: center; color: var(--ink-mid); padding: 3rem 1rem; }
+
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  h2 { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; letter-spacing: -0.02em; line-height: 1.2; margin: 2.5rem 0 1rem; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .6rem; }
+  .stat { background: #fff; border: 1px solid #cfc9c0; padding: .8rem; text-align: center; }
+  .stat b { display: block; font-family: var(--font-display); font-size: 2rem; line-height: 1.1; }
+  .stat span { display: block; font-size: .85rem; line-height: 1.3; color: var(--ink-mid); }
+  .pattern { background: #fff; border: 1px solid #cfc9c0; padding: 1rem 1.1rem; margin-bottom: .8rem; }
+  .pattern h3 { display: flex; justify-content: space-between; gap: 1rem; font-size: 1.05rem; line-height: 1.3; }
+  .pattern h3 b { color: var(--accent); white-space: nowrap; }
+  .bar { height: 6px; background: #eae5de; margin: .5rem 0 .7rem; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .pattern p + p { margin-top: .5rem; }
+  .jump { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .7rem; }
+  .jump a { border: 1px solid var(--ink); padding: .15rem .5rem; font-size: .8rem; color: var(--ink); text-decoration: none; }
+  .fine { font-size: .9rem; color: var(--ink-mid); margin-top: .8rem; }
+  details { margin-top: 1.5rem; }
+  summary { cursor: pointer; font-weight: 500; }
+  table { width: 100%; border-collapse: collapse; margin-top: .8rem; background: #fff; font-size: .85rem; line-height: 1.35; }
+  th, td { border: 1px solid #cfc9c0; padding: .4rem .45rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  td a { color: var(--accent); white-space: nowrap; overflow-wrap: normal; }
+  figure { scroll-margin-top: .5rem; }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; font-size: .9rem; margin-bottom: .35rem; }
+  figcaption a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h1 id="heading">PMI Study Hall: Test 1</h1>
+  <section class="notes" id="notes" hidden aria-label="Notes"><span class="label">Notes</span><div id="notes-text"></div></section>
+
+  <h2 id="analysis">At a glance</h2>
+  <div class="stats" id="stats"></div>
+  <p class="fine" id="bysection"></p>
+
+  <h2>Patterns in my misses</h2>
+  <div id="patterns"></div>
+  <p class="fine">The groupings are a judgment call, one group per question. The screenshots don't show the exam domain (People, Process, Business Environment), so it isn't broken out here.</p>
+
+  <details>
+    <summary>All missed questions in one table</summary>
+    <table><thead><tr><th>Question</th><th>Topic</th><th>Level</th><th>Mine → PMI</th></tr></thead><tbody id="rows"></tbody></table>
+  </details>
+
+  <h2>Screenshots</h2>
+  <main class="shots" id="shots"></main>
+  <noscript><p class="empty">Please turn on JavaScript to see this page.</p></noscript>
+</div>
+
+<script>
+  /* ============ THE ONLY PART YOU EDIT ============
+     NOTES   the text box at the top. Keep it between the two backtick marks.
+             Leave a blank line between paragraphs.
+     The analysis below was written for these exact images (Test 1).
+     A new test needs a new analysis. */
+  var NOTES  = `Full practice exam: Study Hall Test 1. These are the questions I got wrong.
+
+This time I grouped them to look for patterns. Do you see the same ones, or something I missed?`;
+  var PREFIX = 'study-hall-test-1_';
+  var EXT    = 'jpg';
+  /* ================================================= */
+
+  var DATA = {"Q": {"1": {"s": 3, "q": 59, "d": "Difficult", "t": 46, "you": "B", "right": "A", "topic": "Which breakdown structure ties costs to work"}, "2": {"s": 3, "q": 54, "d": "Difficult", "t": 54, "you": "C", "right": "D", "topic": "Comparing two vendors"}, "3": {"s": 3, "q": 35, "d": "Difficult", "t": 88, "you": "D", "right": "A", "topic": "First step to size up the business environment"}, "4": {"s": 3, "q": 33, "d": "Difficult", "t": 55, "you": "A", "right": "C", "topic": "Funding cuts and new regulations"}, "5": {"s": 3, "q": 27, "d": "Expert", "t": 122, "you": "B", "right": "A", "topic": "A reorganization cuts funding"}, "6": {"s": 3, "q": 26, "d": "Expert", "t": 50, "you": "D", "right": "B", "topic": "Sizing contingency money"}, "7": {"s": 3, "q": 19, "d": "Expert", "t": 53, "you": "D", "right": "C", "topic": "Releasing features in stages"}, "8": {"s": 3, "q": 17, "d": "Difficult", "t": 67, "you": "A + D", "right": "A + C", "topic": "Reusing lessons from a failed project"}, "9": {"s": 3, "q": 15, "d": "Expert", "t": 47, "you": "B", "right": "A", "topic": "Tying scope to budget and schedule"}, "10": {"s": 3, "q": 14, "d": "Expert", "t": 80, "you": "D", "right": "A", "topic": "Understanding stakeholder behavior"}, "11": {"s": 3, "q": 13, "d": "Expert", "t": 211, "you": "C + D", "right": "B + C", "topic": "Updating a requirements matrix after a CEO change"}, "12": {"s": 3, "q": 11, "d": "Difficult", "t": 42, "you": "A", "right": "C", "topic": "A new government stakeholder feels left out"}, "13": {"s": 3, "q": 8, "d": "Expert", "t": 59, "you": "B", "right": "C", "topic": "Checking approved changes were made"}, "14": {"s": 3, "q": 6, "d": "Expert", "t": 124, "you": "A", "right": "B", "topic": "Staffing crisis at a medical office"}, "15": {"s": 3, "q": 3, "d": "Difficult", "t": 125, "you": "D", "right": "B", "topic": "Reading a weighted scoring table"}, "16": {"s": 3, "q": 2, "d": "Expert", "t": 102, "you": "D", "right": "B", "topic": "Reprioritizing a banking requirements matrix"}, "17": {"s": 3, "q": 1, "d": "Difficult", "t": 83, "you": "B", "right": "A", "topic": "Reading a burndown chart"}, "18": {"s": 2, "q": 59, "d": "Difficult", "t": 102, "you": "B", "right": "C", "topic": "Schedule worry from hallway talk"}, "19": {"s": 2, "q": 52, "d": "Expert", "t": 113, "you": "C", "right": "A", "topic": "Early phases show little visible value"}, "20": {"s": 2, "q": 51, "d": "Difficult", "t": 132, "you": "A", "right": "B", "topic": "Outdated templates and guidance"}, "21": {"s": 2, "q": 46, "d": "Expert", "t": 91, "you": "A + B", "right": "C + E", "topic": "Clearing obstacles to market growth"}, "22": {"s": 2, "q": 45, "d": "Expert", "t": 44, "you": "C", "right": "D", "topic": "A possible timber shortage"}, "23": {"s": 2, "q": 36, "d": "Expert", "t": 65, "you": "C", "right": "B", "topic": "Not missing a compliance requirement"}, "24": {"s": 2, "q": 34, "d": "Expert", "t": 97, "you": "B", "right": "D", "topic": "Cutting material waste"}, "25": {"s": 2, "q": 33, "d": "Difficult", "t": 92, "you": "D", "right": "A", "topic": "Sponsor says on track, milestones are late"}, "26": {"s": 2, "q": 32, "d": "Difficult", "t": 105, "you": "B", "right": "C", "topic": "Where governance rules live"}, "27": {"s": 2, "q": 26, "d": "Difficult", "t": 91, "you": "B", "right": "D", "topic": "Keeping retiring partners' know-how"}, "28": {"s": 2, "q": 18, "d": "Expert", "t": 23, "you": "A", "right": "D", "topic": "New hires and a tight deadline"}, "29": {"s": 2, "q": 15, "d": "Expert", "t": 36, "you": "B", "right": "C", "topic": "Finding key stakeholders early"}, "30": {"s": 2, "q": 13, "d": "Expert", "t": 91, "you": "A", "right": "C", "topic": "Proving deliverables are ready to hand over"}, "31": {"s": 2, "q": 9, "d": "Expert", "t": 39, "you": "D", "right": "B", "topic": "Shift workers missing the team meeting"}, "32": {"s": 2, "q": 8, "d": "Expert", "t": 81, "you": "B", "right": "A", "topic": "Putting lessons learned to use"}, "33": {"s": 2, "q": 3, "d": "Difficult", "t": 80, "you": "swapped two", "right": "see image", "topic": "Sorting types of AI help"}, "34": {"s": 1, "q": 60, "d": "Expert", "t": 83, "you": "A", "right": "D", "topic": "Calculating schedule variance"}, "35": {"s": 1, "q": 57, "d": "Expert", "t": 29, "you": "C", "right": "B", "topic": "Building continuous improvement"}, "36": {"s": 1, "q": 54, "d": "Expert", "t": 67, "you": "D", "right": "B", "topic": "Loose scope definition on an agile move"}, "37": {"s": 1, "q": 51, "d": "Expert", "t": 44, "you": "C", "right": "A", "topic": "Over budget, with quality concerns"}, "38": {"s": 1, "q": 39, "d": "Expert", "t": 77, "you": "B", "right": "C", "topic": "When a tariff risk becomes an issue"}, "39": {"s": 1, "q": 36, "d": "Expert", "t": 114, "you": "A", "right": "B", "topic": "Shrinking a work estimate"}, "40": {"s": 1, "q": 29, "d": "Difficult", "t": 51, "you": "B", "right": "D", "topic": "Engaging a global stakeholder group"}, "41": {"s": 1, "q": 17, "d": "Difficult", "t": 111, "you": "wrong column", "right": "Three", "topic": "The customer's role in a RACI chart"}, "42": {"s": 1, "q": 11, "d": "Difficult", "t": 65, "you": "D", "right": "B", "topic": "Borrowing people from other managers"}, "43": {"s": 1, "q": 7, "d": "Expert", "t": 235, "you": "C", "right": "D", "topic": "Merger: keeping outcomes true to company values"}, "45": {"s": 1, "q": 6, "d": "Difficult", "t": 165, "you": "C", "right": "D", "topic": "Merger: blending two cultures"}, "46": {"s": 1, "q": 4, "d": "Expert", "t": 89, "you": "C", "right": "A", "topic": "Case study: matching expectations to the vision"}, "47": {"s": 1, "q": 1, "d": "Expert", "t": 188, "you": "A", "right": "C", "topic": "Case study: protecting timeline and budget"}}, "P": [{"name": "Right topic, wrong tool", "ids": [46, 37, 35, 30, 29, 26, 24, 13, 9, 6, 3, 1], "what": "I picked something related to the subject, but it did a different job from the one asked. Examples: the resource breakdown instead of the work breakdown; schedule performance index instead of PESTLE.", "fix": "Before reading the choices, name what the question needs: a list, a number, proof, a source or a method."}, {"name": "People and communication", "ids": [45, 43, 42, 40, 31, 25, 19, 18, 12, 10, 5], "what": "PMI’s answers reach the affected people openly and on purpose. I often chose paperwork, a side channel, or holding the current line.", "fix": "Ask: which choice actually brings the affected people in?"}, {"name": "Team, knowledge and process", "ids": [39, 36, 33, 32, 28, 27, 23, 21, 20, 14, 8, 2], "what": "A mixed group. The clearest thread is lessons learned (four of these): PMI’s answers put knowledge where the next project will use it.", "fix": "For lessons learned, follow them into the risk register, plans or company templates."}, {"name": "Tables, charts and numbers", "ids": [41, 34, 17, 16, 15, 11], "what": "I read past the exact detail asked. On the burndown chart the question was about Iteration 9 only. On schedule variance I flipped the sign.", "fix": "Find the exact row or point first. Write the formula first: SV = EV − PV."}, {"name": "Risk and change", "ids": [47, 38, 22, 7, 4], "what": "PMI’s answers favor a response built into the work: a regular check, staged releases, backup vendors, a clear trigger, resilience.", "fix": "Prefer the ongoing safeguard over a one-time reaction."}], "stats": [[46, "questions missed"], [28, "rated Expert"], [18, "rated Difficult"], [0, "Easy or Moderate"], [15, "answered in under a minute"]], "sections": [13, 16, 17]};
+
+  (function () {
+    function el(tag, text, cls) {
+      var e = document.createElement(tag);
+      if (text !== undefined) e.textContent = text;
+      if (cls) e.className = cls;
+      return e;
+    }
+    function $(id) { return document.getElementById(id); }
+    var Q = DATA.Q;
+    function name(n) { return 'S' + Q[n].s + ' Q' + Q[n].q; }
+    function jump(n) { var a = el('a', name(n)); a.href = '#shot-' + n; a.title = Q[n].topic; return a; }
+
+    var text = String(NOTES || '').trim();
+    if (text) {
+      text.split(/\n\s*\n/).forEach(function (para) { $('notes-text').appendChild(el('p', para.trim())); });
+      $('notes').hidden = false;
+    }
+
+    DATA.stats.forEach(function (s) {
+      var d = el('div', undefined, 'stat');
+      d.appendChild(el('b', s[0])); d.appendChild(el('span', s[1]));
+      $('stats').appendChild(d);
+    });
+    $('bysection').textContent = 'Misses by exam section (60 questions each): Section 1: ' + DATA.sections[0] +
+      ', Section 2: ' + DATA.sections[1] + ', Section 3: ' + DATA.sections[2] + '.';
+
+    var most = Math.max.apply(null, DATA.P.map(function (p) { return p.ids.length; }));
+    DATA.P.forEach(function (p) {
+      var box = el('section', undefined, 'pattern');
+      var h = el('h3'); h.appendChild(el('span', p.name)); h.appendChild(el('b', p.ids.length + ' missed')); box.appendChild(h);
+      var bar = el('div', undefined, 'bar'), fill = el('i'); fill.style.width = (100 * p.ids.length / most) + '%';
+      bar.appendChild(fill); box.appendChild(bar);
+      box.appendChild(el('p', p.what));
+      var fix = el('p'); fix.appendChild(el('strong', 'Next time: ')); fix.appendChild(document.createTextNode(p.fix)); box.appendChild(fix);
+      var links = el('div', undefined, 'jump'); p.ids.forEach(function (n) { links.appendChild(jump(n)); }); box.appendChild(links);
+      $('patterns').appendChild(box);
+    });
+
+    /* Highest image number first, which puts Section 1, Question 1 at the top. */
+    Object.keys(Q).map(Number).sort(function (a, b) { return b - a; }).forEach(function (n) {
+      var q = Q[n];
+      var tr = el('tr'), first = el('td'); first.appendChild(jump(n)); tr.appendChild(first);
+      [q.topic, q.d, q.you + ' → ' + q.right].forEach(function (v) { tr.appendChild(el('td', v)); });
+      $('rows').appendChild(tr);
+
+      var fig = el('figure'); fig.id = 'shot-' + n;
+      var cap = el('figcaption');
+      var t = q.t >= 60 ? Math.floor(q.t / 60) + 'm ' + (q.t % 60) + 's' : q.t + 's';
+      cap.appendChild(el('span', 'Section ' + q.s + ', Question ' + q.q + ' · ' + q.d + ' · ' + t + ' · ' + q.topic));
+      var back = el('a', 'Back to patterns'); back.href = '#analysis'; cap.appendChild(back);
+      fig.appendChild(cap);
+
+      var file = PREFIX + n + '.' + EXT;
+      var link = el('a'); link.href = file; link.target = '_blank'; link.rel = 'noopener';
+      var img = new Image();
+      img.alt = 'Missed question, section ' + q.s + ' number ' + q.q + ': ' + q.topic;
+      img.width = 1704; img.height = 1232;
+      img.loading = 'lazy'; img.decoding = 'async';
+      img.addEventListener('error', function () {
+        this.parentNode.replaceWith(el('p', 'Image ' + n + ' didn’t load. Check the file name, or refresh the page.', 'missing'));
+      });
+      img.src = file;
+      link.appendChild(img); fig.appendChild(link); $('shots').appendChild(fig);
+    });
+  })();
+</script>
+
+</body>
+</html>
